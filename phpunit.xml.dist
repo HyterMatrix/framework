@@ -20,7 +20,7 @@
         </include>
     </coverage>
     <testsuites>
-        <testsuite name="ThinkPHP Test Suite">
+        <testsuite name="HyterMatrix Framework Test Suite">
             <directory suffix="Test.php">./tests</directory>
         </testsuite>
     </testsuites>

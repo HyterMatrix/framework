@@ -1,14 +1,18 @@
 {
-    "name": "topthink/framework",
-    "description": "The ThinkPHP Framework.",
+    "name": "hytermatrix/framework",
+    "description": "HyterMatrix Framework",
     "keywords": [
         "framework",
-        "thinkphp",
+        "hytermatrix",
         "ORM"
     ],
-    "homepage": "http://thinkphp.cn/",
+    "homepage": "https://github.com/HyterMatrix/framework",
     "license": "Apache-2.0",
     "authors": [
+        {
+            "name": "HyterMatrix",
+            "role": "Maintainer"
+        },
         {
             "name": "liu21st",
             "email": "liu21st@gmail.com"

@@ -1,119 +1,38 @@
-如何贡献我的源代码
-===
+# HyterMatrix Framework 维护说明
 
-此文档介绍了 ThinkPHP 团队的组成以及运转机制，您提交的代码将给 ThinkPHP 项目带来什么好处，以及如何才能加入我们的行列。
+在 `main` 上维护发行版。`8.x` 用于跟踪上游，修复与新功能从 `main` 建立分支，并附带回归测试。
 
-## 通过 Github 贡献代码
+## 同步上游
 
-ThinkPHP 目前使用 Git 来控制程序版本，如果你想为 ThinkPHP 贡献源代码，请先大致了解 Git 的使用方法。我们目前把项目托管在 GitHub 上，任何 GitHub 用户都可以向我们贡献代码。
+首次配置上游时执行以下命令。已有 `upstream` 的工作区可跳过。
 
-参与的方式很简单，`fork`一份 ThinkPHP 的代码到你的仓库中，修改后提交，并向我们发起`pull request`申请，我们会及时对代码进行审查并处理你的申请并。审查通过后，你的代码将被`merge`进我们的仓库中，这样你就会自动出现在贡献者名单里了，非常方便。
-
-我们希望你贡献的代码符合：
-
-* ThinkPHP 的编码规范
-* 适当的注释，能让其他人读懂
-* 遵循 Apache2 开源协议
-
-**如果想要了解更多细节或有任何疑问，请继续阅读下面的内容**
-
-### 注意事项
-
-* 本项目代码格式化标准选用 [**PER-CS2.0**](https://cs.symfony.com/doc/ruleSets/PER-CS2.0.html)；
-* 类名和类文件名遵循 [**PSR-4**](http://www.kancloud.cn/thinkphp/php-fig-psr/3144)；
-* 对于 Issues 的处理，请使用诸如 `fix #xxx(Issue ID)` 的 commit title 直接关闭 issue。
-* 系统会自动在 PHP 8.0 ~ 8.3 版本上测试修改，请确保你的修改符合 PHP 版本的语法规范；
-* 管理员不会合并造成 CI Failed 的修改，若出现 CI Failed 请检查自己的源代码或修改相应的[单元测试文件](tests)；
-
-## GitHub Issue
-
-GitHub 提供了 Issue 功能，该功能可以用于：
-
-* 提出 bug
-* 提出功能改进
-* 反馈使用体验
-
-该功能不应该用于：
-
- * 提出修改意见（涉及代码署名和修订追溯问题）
- * 不友善的言论
-
-## 快速修改
-
-**GitHub 提供了快速编辑文件的功能**
-
-1. 登录 GitHub 帐号；
-2. 浏览项目文件，找到要进行修改的文件；
-3. 点击右上角铅笔图标进行修改；
-4. 填写 `Commit changes` 相关内容（Title 必填）；
-5. 提交修改，等待 CI 验证和管理员合并。
-
-**若您需要一次提交大量修改，请继续阅读下面的内容**
-
-## 完整流程
-
-1. `fork`本项目；
-2. 克隆(`clone`)你 `fork` 的项目到本地；
-3. 新建分支(`branch`)并检出(`checkout`)新分支；
-4. 添加本项目到你的本地 git 仓库作为上游(`upstream`)；
-5. 进行修改，若你的修改包含方法或函数的增减，请记得修改[单元测试文件](tests)；
-6. 变基（衍合 `rebase`）你的分支到上游 master 分支；
-7. `push` 你的本地仓库到 GitHub；
-8. 提交 `pull request`；
-9. 等待 CI 验证（若不通过则重复 5~7，GitHub 会自动更新你的 `pull request`）；
-10. 等待管理员处理，并及时 `rebase` 你的分支到上游 master 分支（若上游 master 分支有修改）。
-
-*若有必要，可以 `git push -f` 强行推送 rebase 后的分支到自己的 `fork`*
-
-*绝对不可以使用 `git push -f` 强行推送修改到上游*
-
-### 注意事项
-
-* 若对上述流程有任何不清楚的地方，请查阅 GIT 教程，如 [这个](http://backlogtool.com/git-guide/cn/)；
-* 对于代码**不同方面**的修改，请在自己 `fork` 的项目中**创建不同的分支**（原因参见`完整流程`第9条备注部分）；
-* 变基及交互式变基操作参见 [Git 交互式变基](http://pakchoi.me/2015/03/17/git-interactive-rebase/)
-
-## 推荐资源
-
-### 开发环境
-
-* [XAMPP](https://www.apachefriends.org/zh_cn/download.html) - Windows、Linux、Mac OS
-* [WampServer](https://www.apachefriends.org/zh_cn/download.html) - Windows
-* Docker - Windows、Linux、Mac OS
-
-或自行安装
-
-- Apache / Nginx
-- PHP 8.0 ~ 8.3
-- MySQL / MariaDB
-
-*Windows 用户推荐添加 PHP bin 目录到 PATH，方便使用 composer*
-
-*Linux 用户自行配置环境， Mac 用户推荐使用内置 Apache 配合 Homebrew 安装 PHP 和 MariaDB*
-
-### 编辑器
-
-Sublime Text 3 + phpfmt 插件
-
-phpfmt 插件参数
-
-```json
-{
-	"autocomplete": true,
-	"enable_auto_align": true,
-	"format_on_save": true,
-	"indent_with_space": true,
-	"psr1_naming": false,
-	"psr2": true,
-	"version": 4
-}
+```sh
+git remote add --no-tags -t 8.x upstream https://github.com/top-think/framework.git
 ```
 
-或其他 编辑器 / IDE 配合自动格式化工具
+先拉取上游分支，再按需取回指定版本。将上游发布标签存放在远程跟踪引用下，避免混入本仓库的发行标签。
 
-### Git GUI
+```sh
+git fetch upstream --no-tags
+read -r tag  # 输入要同步的上游标签，包含前缀 v
+git fetch upstream --no-tags "refs/tags/$tag:refs/remotes/upstream/releases/$tag"
+git log --oneline "upstream/releases/$tag..upstream/8.x"
+```
 
-* SourceTree
-* GitHub Desktop
+在从 `main` 建立的同步分支上，用 `git cherry-pick -x` 引入单个修复，或用 `git merge "upstream/releases/$tag"` 合并完整版本。合并前检查前置提交、已应用的补丁及已知安全公告。
 
-或其他 Git 图形界面客户端
+## 发布
+
+1. 首版为 `v1.1.4`。完整同步上游后跟进次版本和修订号，自主修改或单独引入补丁时递增第四位。
+2. 修改 `src/think/App.php` 的 `VERSION`，使用不带 `v` 的发行版本。框架包不声明 `replace`。更新上游兼容基准时，在业务项目根目录的 `composer.json` 中同步调整 `replace` 的精确版本。保留原有的命名空间、公开方法和服务发现协议。
+3. 执行以下检查，并在应用中验证安装、命令行、路由和异常响应。
+
+```sh
+composer validate --strict
+composer install
+vendor/bin/phpunit
+```
+
+4. 提交后在通过测试的提交上创建 `v` 开头的 Git 标签。发布到远程时只推送本发行版所需的分支和标签。使用 VCS 安装前，确认远程默认分支是包含新包名的 `main`。
+
+修改上游文件时保留原有署名和许可声明，并标记修改。

@@ -4,6 +4,7 @@
 // +----------------------------------------------------------------------
 // | Copyright (c) 2006~2025 http://www.topthink.com All rights reserved.
 // +----------------------------------------------------------------------
+// | Modified by HyterMatrix for this distribution.
 // | Author: zhangyajun <448901948@qq.com>
 // +----------------------------------------------------------------------
 declare (strict_types = 1);
@@ -377,11 +378,7 @@ class Console
      */
     public function getLongVersion(): string
     {
-        if ($this->app->version()) {
-            return sprintf('version <comment>%s</comment>', $this->app->version());
-        }
-
-        return '<info>Console Tool</info>';
+        return sprintf('HyterMatrix Framework v%s', $this->app->version());
     }
 
     /**

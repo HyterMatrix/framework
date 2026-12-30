@@ -231,13 +231,22 @@ class ConsoleTest extends TestCase
         $this->assertInstanceOf(\think\console\input\Definition::class, $definition);
     }
 
-    public function testGetHelp()
+    public function testVersionAndCommandList(): void
     {
-        $console = new Console($this->app);
-        
-        $help = $console->getHelp();
-        $this->assertIsString($help);
-        // Just test that help returns a string, don't check specific content
+        $console  = new Console($this->app);
+        $expected = 'HyterMatrix Framework v' . App::VERSION;
+        $this->assertSame($expected, $console->getHelp());
+        $this->assertSame($expected, trim($console->call('version')->fetch()));
+
+        foreach (['--version', '-V'] as $flag) {
+            $output = new Output('buffer');
+            $this->assertSame(0, $console->doRun(new Input([$flag]), $output));
+            $this->assertSame($expected, trim($output->fetch()));
+        }
+
+        $list = $console->call('list')->fetch();
+        $this->assertStringContainsString($expected, $list);
+        $this->assertStringNotContainsStringIgnoringCase('thinkphp', $list);
     }
 
     public function testSetUser()

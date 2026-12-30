@@ -6,13 +6,13 @@
 // +----------------------------------------------------------------------
 // | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
 // +----------------------------------------------------------------------
+// | Modified by HyterMatrix for this distribution.
 // | Author: liu21st <liu21st@gmail.com>
 // +----------------------------------------------------------------------
 declare (strict_types = 1);
 
 namespace think\console\command;
 
-use Composer\InstalledVersions;
 use think\console\Command;
 use think\console\Input;
 use think\console\Output;
@@ -23,13 +23,11 @@ class Version extends Command
     {
         // 指令配置
         $this->setName('version')
-            ->setDescription('show thinkphp framework version');
+            ->setDescription('Show the HyterMatrix Framework version');
     }
 
     protected function execute(Input $input, Output $output)
     {
-        $version = InstalledVersions::getPrettyVersion('topthink/framework');
-        $output->writeln($version);
+        $output->writeln($this->getConsole()->getLongVersion());
     }
-
 }

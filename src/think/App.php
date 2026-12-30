@@ -6,13 +6,13 @@
 // +----------------------------------------------------------------------
 // | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
 // +----------------------------------------------------------------------
+// | Modified by HyterMatrix for this distribution.
 // | Author: liu21st <liu21st@gmail.com>
 // +----------------------------------------------------------------------
 declare (strict_types = 1);
 
 namespace think;
 
-use Composer\InstalledVersions;
 use think\event\AppInit;
 use think\helper\Str;
 use think\initializer\BootService;
@@ -39,11 +39,8 @@ use think\initializer\RegisterService;
  */
 class App extends Container
 {
-    /**
-     * 核心框架版本 
-     * @deprecated 已经废弃 请改用version()方法
-     */    
-    public const VERSION = '8.0.0';
+    /** HyterMatrix 发行版本，与发布标签保持一致。 */
+    public const VERSION = '1.1.4';
 
     /**
      * 应用调试模式
@@ -323,7 +320,7 @@ class App extends Container
      */
     public function version(): string
     {
-        return ltrim(InstalledVersions::getPrettyVersion('topthink/framework'), 'v');
+        return self::VERSION;
     }
 
     /**

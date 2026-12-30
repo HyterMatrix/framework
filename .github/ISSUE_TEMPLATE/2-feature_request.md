@@ -1,6 +1,6 @@
 ---
 name: 功能请求
-about: 您对 ThinkPHP 有什么改进的想法或建议，可在此提出。
+about: 您对 HyterMatrix Framework 有什么改进的想法或建议，可在此提出。
 title: ''
 labels: 'enhancement'
 assignees: ''

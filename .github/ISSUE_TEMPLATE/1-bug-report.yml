@@ -23,21 +23,15 @@ body:
         - Session/Cookie
         - 命令行(Command)
         - 其它
-      description: |
-        * 模型(Model)和数据库(Db)功能请前往 https://github.com/top-think/think-orm/issues 反馈
-        * 多应用(MultiApp)功能请前往 https://github.com/top-think/think-multi-app/issues 反馈
-        * 容器(Container)功能请前往 https://github.com/top-think/think-container/issues 反馈
-        * 验证器(Validate)功能请前往 https://github.com/top-think/think-validate/issues 反馈
-        * 文件系统(Filesystem)功能请前往 https://github.com/top-think/think-filesystem/issues 反馈
-        * Swoole 功能请前往 https://github.com/top-think/think-swoole/issues 反馈
+      description: 如果涉及扩展包，请同时提供扩展名称和版本。
     validations:
       required: true
   - type: input
     id: version
     attributes:
-      label: ThinkPHP 版本
-      description: 您所使用的 ThinkPHP 版本是？
-      placeholder: 如：8.0.3
+      label: HyterMatrix Framework 版本
+      description: 请填写 `php think version` 显示的版本。
+      placeholder: 如：1.1.4
     validations:
       required: true
   - type: input
@@ -54,7 +48,7 @@ body:
       description: 如果有报错信息，请附上相关错误信息或截图。如：错误提示语、出错文件路径、出错行号和 Traces 等信息
       placeholder: |
         信息：控制器不存在
-        路径：vendor/topthink/framework/src/think/App.php
+        路径：vendor/hytermatrix/framework/src/think/App.php
         行号：313
         Traces：
           ......

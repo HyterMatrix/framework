@@ -1,85 +1,48 @@
-![](https://www.thinkphp.cn/uploads/images/20230630/300c856765af4d8ae758c503185f8739.png)
+# HyterMatrix Framework
 
-# ThinkPHP 8
+PHP 8.0 及以上版本可用。框架包名为 `hytermatrix/framework`，保留 `think\` 命名空间、助手函数、服务发现和 `php think` 命令。
 
-[![build](https://github.com/top-think/framework/actions/workflows/build.yml/badge.svg?branch=8.0)](https://github.com/top-think/framework/actions)
-[![Total Downloads](https://poser.pugx.org/topthink/framework/downloads)](https://packagist.org/packages/topthink/framework)
-[![Latest Stable Version](https://poser.pugx.org/topthink/framework/v/stable)](https://packagist.org/packages/topthink/framework)
-[![PHP Version](https://img.shields.io/badge/php-%3E%3D8.0-8892BF.svg)](http://www.php.net/)
-[![License](https://poser.pugx.org/topthink/framework/license)](https://packagist.org/packages/topthink/framework)
+## 在已有项目中使用
 
-## 主要特性
+如果 Packagist 已收录该包，可以直接使用默认包源。也可以在应用根目录指定 GitHub 仓库。
 
-- 基于 PHP`8.0+`重构
-- 升级`PSR`依赖
-- 依赖`think-orm`3.0+ 版本
-- 全新的`think-dumper`支持远程调试
-- `6.0`/`6.1`无缝升级
-
-> ThinkPHP8 的运行环境要求 PHP8.0+
-
-现在开始，你可以使用官方提供的[ThinkChat](https://chat.topthink.com/)，让你在学习 ThinkPHP 的旅途中享受私人 AI 助理服务！
-
-[![](https://www.topthink.com/uploads/assistant/20230630/4d1a3f0ad2958b49bb8189b7ef824cb0.png)](https://chat.topthink.com/)
-
-ThinkPHP 生态服务由[顶想云](https://www.topthink.com)（TOPThink Cloud）提供，为生态提供专业的开发者服务和价值之选。
-
-## 文档
-
-[完全开发手册](https://doc.thinkphp.cn)
-
-基于官方手册的数据训练和提供精准解答服务
-[官方专家智能体](https://chat.topthink.com/chat/eorole)
-
-## 赞助商
-
-全新的[赞助计划](https://www.thinkphp.cn/sponsor)可以让你通过我们的网站、手册、欢迎页及 GIT 仓库获得巨大曝光，同时提升企业的品牌声誉，也更好保障 ThinkPHP 的可持续发展。
-
-[![](https://www.thinkphp.cn/sponsor/special.svg)](https://www.thinkphp.cn/sponsor/special)
-
-[![](https://www.thinkphp.cn/sponsor.svg)](https://www.thinkphp.cn/sponsor)
-
-## 安装
-
-```
-composer create-project topthink/think tp
+```sh
+composer config repositories.hytermatrix vcs https://github.com/HyterMatrix/framework.git
 ```
 
-启动服务
+由业务项目声明对 `topthink/framework` 的替代关系。在业务项目的 `composer.json` 中一次完成以下调整，保留其余依赖和配置。
 
-```
-cd tp
-php think run
-```
+1. 从 `require` 移除 `topthink/framework`，加入 `"hytermatrix/framework": "1.1.4"`。
+2. 在与 `require` 同级的 `replace` 中，将 `topthink/framework` 设为该发行版经过验证的上游兼容版本。具体版本随项目私有配置维护，不能填自主发行版本或 `*`。
+3. 统一更新依赖。分开执行卸载和安装，可能让依赖旧包名的扩展再次拉入原内核。
 
-然后就可以在浏览器中访问
-
-```
-http://localhost:8000
-```
-
-如果需要更新框架使用
-
-```
-composer update topthink/framework
+```sh
+composer update topthink/framework hytermatrix/framework
+composer dump-autoload --optimize --strict-ambiguous
+php think version
 ```
 
-## 命名规范
+新项目配置好上述两项后执行 `composer install`。确认 `composer.lock` 的安装列表中只有 `hytermatrix/framework` 这一套内核，再将锁文件与项目配置一起提交。应用保留原有的入口文件和目录结构。
 
-`ThinkPHP`遵循 PSR-2 命名规范和 PSR-4 自动加载规范。
+## 版本与异常页
 
-## 参与开发
+```php
+use think\facade\App;
 
-直接提交 PR 或者 Issue 即可
+app()->version();  // 1.1.4
+App::version();    // 1.1.4
+```
 
-## 版权信息
+`php think version` 和 `php think -V` 均显示 `HyterMatrix Framework v1.1.4`。使用版本号判断框架能力的应用或扩展需要复核比较条件。
 
-ThinkPHP 遵循 Apache2 开源协议发布，并提供免费使用。
+默认 HTML 异常页仅在调试模式下显示发行版名称和版本。生产环境请关闭 `APP_DEBUG`，保持 `app.show_error_msg` 为 `false`，并将 Web 根目录指向应用的 `public/`。
 
-本项目包含的第三方源码和二进制文件之版权信息另行标注。
+应用和扩展可以单独生成页面内容。使用初始项目骨架时，请检查以下位置。
 
-版权所有 Copyright © 2006-2025 by ThinkPHP (http://thinkphp.cn) All rights reserved。
+- 替换 `app/controller/Index.php` 中的欢迎页和示例问候语，移除 `route/app.php` 中的演示路由。
+- 使用 `topthink/think-trace` 2.0 调试时，可将 `config/trace.php` 的 `type` 设为 `Console`，避免 HTML 调试面板注入带有旧标识的 Cookie 脚本。
+- 自定义错误页由应用的 `app.exception_tmpl` 和 `app.http_exception_template` 决定。
 
-ThinkPHP® 商标和著作权所有者为上海顶想信息科技有限公司。
+## 开发与许可
 
-更多细节参阅 [LICENSE.txt](LICENSE.txt)
+参见[维护说明](CONTRIBUTING.md)。本发行版由 HyterMatrix 维护，保留[上游版权及商标声明](LICENSE.txt)，采用 [Apache License 2.0](LICENSE)。

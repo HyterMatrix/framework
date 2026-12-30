@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - "8.x"
+      - "main"
+    tags:
+      - "v*"
   pull_request:
   schedule:
     - cron: "0 0 * * *"
@@ -39,10 +42,17 @@ jobs:
           max_attempts: 5
           command: composer update --prefer-dist --no-interaction --prefer-stable --no-suggest
 
+      - name: Verify release version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(php -r 'require "vendor/autoload.php"; echo "v", \think\App::VERSION;')
+          test "$GITHUB_REF_NAME" = "$version"
+
       - name: Execute tests
         run: vendor/bin/phpunit --coverage-clover build/logs/clover.xml
 
       - name: Upload Scrutinizer coverage
+        if: github.repository == 'top-think/framework'
         uses: sudo-bot/action-scrutinizer@latest
         with:
           cli-args: "--format=php-clover build/logs/clover.xml --revision=${{ github.event.pull_request.head.sha || github.sha }}"

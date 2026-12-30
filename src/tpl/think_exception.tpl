@@ -1,4 +1,5 @@
 <?php
+// Modified by HyterMatrix to show release information in debug mode only.
 /** @var array $traces */
 if (!function_exists('parse_padding')) {
     function parse_padding($source)
@@ -272,8 +273,7 @@ if (!function_exists('echo_value')) {
             margin: 0;
         }
 
-        /* Copyright Info */
-        .copyright{
+        .framework-version{
             margin-top: 24px;
             padding: 12px 0;
             border-top: 1px solid #eee;
@@ -393,13 +393,10 @@ if (!function_exists('echo_value')) {
     </div>
     <?php } ?>
 
-    <div class="copyright">
-        <a title="官方网站" href="http://www.thinkphp.cn">ThinkPHP</a> 
-        <span>V<?php echo \think\facade\App::version(); ?></span> 
-        <span>{ 十年磨一剑-为API开发设计的高性能框架 }</span>
-        <span>- <a title="官方手册" href="https://doc.thinkphp.cn">官方手册</a></span>
-    </div>
     <?php if (\think\facade\App::isDebug()) { ?>
+    <div class="framework-version">
+        HyterMatrix Framework v<?php echo htmlspecialchars(\think\facade\App::version(), ENT_QUOTES, 'UTF-8'); ?>
+    </div>
     <script>
         function $(selector, node){
             var elements;

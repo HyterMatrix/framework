@@ -6,6 +6,7 @@
 // +----------------------------------------------------------------------
 // | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
 // +----------------------------------------------------------------------
+// | Modified by HyterMatrix for this distribution.
 // | Author: yunwuxin <448901948@qq.com>
 // +----------------------------------------------------------------------
 declare(strict_types=1);
@@ -21,7 +22,7 @@ class ServiceDiscover extends Command
     public function configure()
     {
         $this->setName('service:discover')
-            ->setDescription('Discover Services for ThinkPHP');
+            ->setDescription('Discover services in installed packages');
     }
 
     public function execute(Input $input, Output $output)
